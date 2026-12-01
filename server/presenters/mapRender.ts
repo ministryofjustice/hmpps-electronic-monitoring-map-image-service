@@ -19,7 +19,6 @@ import {
 
 const DEFAULT_BLUE = '#1d70b8'
 const TRANSPARENT = 'rgba(0, 0, 0, 0)'
-const DEFAULT_MAX_ZOOM = 18
 const DEFAULT_FORMAT = 'jpeg'
 const DEFAULT_JPEG_QUALITY = 90
 const DEFAULT_FONT_FAMILY = '"GDS Transport", system-ui, sans-serif'
@@ -44,7 +43,7 @@ export type MapRenderModel = {
     pixelRatio: number
   }
   viewport:
-    | { mode: 'fit'; layerIds: string[]; padding: number; maxZoom: number }
+    | { mode: 'fit'; layerIds: string[]; padding: number; maxZoom?: number }
     | { mode: 'explicit'; centre: { latitude: number; longitude: number }; zoom: number }
   layers: PresentedLayer[]
   controls: { compass: boolean; scaleBar: 'bar' | 'line' | false }
@@ -215,7 +214,7 @@ const presentViewport = (
     mode: 'fit',
     layerIds: viewport?.fitToLayerIds ?? layers.map(layer => layer.id),
     padding: viewport?.padding ?? DEFAULT_PADDING_PX,
-    maxZoom: viewport?.maxZoom ?? DEFAULT_MAX_ZOOM,
+    maxZoom: viewport?.maxZoom,
   }
 }
 

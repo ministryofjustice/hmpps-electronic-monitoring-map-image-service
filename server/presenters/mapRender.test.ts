@@ -10,7 +10,7 @@ describe('presentMapRender', () => {
     const model = presentMapRender(parse({ layers: [{ type: 'locations', id: 'l', points: [point] }] }))
 
     expect(model.output).toEqual({ width: 800, height: 600, format: 'jpeg', quality: 90, pixelRatio: 1 })
-    expect(model.viewport).toEqual({ mode: 'fit', layerIds: ['l'], padding: 20, maxZoom: 18 })
+    expect(model.viewport).toEqual({ mode: 'fit', layerIds: ['l'], padding: 20 })
   })
 
   it('keeps an explicit viewport', () => {
@@ -30,7 +30,7 @@ describe('presentMapRender', () => {
       parse({ viewport: { mode: 'fit', padding: 50 }, layers: [{ type: 'locations', id: 'l', points: [point] }] }),
     )
 
-    expect(model.viewport).toEqual({ mode: 'fit', layerIds: ['l'], padding: 50, maxZoom: 18 })
+    expect(model.viewport).toEqual({ mode: 'fit', layerIds: ['l'], padding: 50 })
   })
 
   it('fits to the listed layers only when fitToLayerIds is given', () => {
