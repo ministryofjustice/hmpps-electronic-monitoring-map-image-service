@@ -297,6 +297,30 @@ Or run tests with the UI:
 
 `npm run int-test-ui`
 
+## Ordnance Survey API Keys
+
+API keys are required for use of the Ordnance Survey API: OS_MAPS_API_KEY and OS_MAPS_API_SECRET. This includes running the service locally.
+
+These are stored here: https://osdatahub.os.uk/data/team-spaces/227
+
+To access this, you'll need to sign up to the OS Data Hub:
+1. Browse to the OS Data Hub and click Sign up (or Sign up for free).
+1. On the page that appears, click Sign up now from under the Public Sector Plan (on the right).
+1. On the page that appears, input your @justice.gov.uk e-mail address and click Get verification code.
+1. Follow the prompts and steps that follow to complete your account’s creation.
+
+Please do include your job title in your profile information, but you don’t need to type in your telephone number.
+If prompted to choose your organisation, please select Ministry of Justice from the provided list.
+
+Then you will to request access to the linked team space from an Owner:
+- matthew.smithhuang@justice.gov.uk
+- niamh.moggan@justice.gov.uk
+- dara.jenner@justice.gov.uk
+- timothy.culwick@justice.gov.uk
+- meera.alomrani@justice.gov.uk
+- mitchell.pearson@justice.gov.uk
+- patrick.odonnell@justice.gov.uk
+
 ## Change log
 
 A changelog for the service is available [here](./CHANGELOG.md)
