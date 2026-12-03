@@ -198,12 +198,6 @@ local development.
 Most APIs don't have images with cached data that you can run with docker: setting up realistic stubbed data in sync
 across a variety of services is very difficult.
 
-### REDIS
-
-When deployed to an environment with multiple pods we run applications with an instance of REDIS/Elasticache to provide
-a distributed cache of sessions.
-The app is, by default, configured not to use REDIS when running locally.
-
 ## Development
 
 ### Running the app via docker-compose

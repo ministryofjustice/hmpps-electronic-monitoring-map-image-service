@@ -1,5 +1,4 @@
-import { AuthenticationClient, InMemoryTokenStore, RedisTokenStore } from '@ministryofjustice/hmpps-auth-clients'
-import { createRedisClient } from './redisClient'
+import { AuthenticationClient, InMemoryTokenStore } from '@ministryofjustice/hmpps-auth-clients'
 import config from '../config'
 import logger from '../../logger'
 import applicationInfoSupplier from '../applicationInfo'
@@ -7,11 +6,7 @@ import applicationInfoSupplier from '../applicationInfo'
 const applicationInfo = applicationInfoSupplier()
 
 export const dataAccess = () => {
-  const hmppsAuthClient = new AuthenticationClient(
-    config.apis.hmppsAuth,
-    logger,
-    config.redis.enabled ? new RedisTokenStore(createRedisClient()) : new InMemoryTokenStore(),
-  )
+  const hmppsAuthClient = new AuthenticationClient(config.apis.hmppsAuth, logger, new InMemoryTokenStore())
 
   return {
     applicationInfo,

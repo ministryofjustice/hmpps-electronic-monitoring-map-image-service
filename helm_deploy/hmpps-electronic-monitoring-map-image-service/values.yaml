@@ -38,8 +38,6 @@ generic-service:
   env:
     NODE_ENV: 'production'
     LOG_LEVEL: 'info'
-    REDIS_ENABLED: 'true'
-    REDIS_TLS_ENABLED: 'true'
     TOKEN_VERIFICATION_ENABLED: 'true'
     AUDIT_ENABLED: 'false'
     AUDIT_SERVICE_NAME: 'hmpps-electronic-monitoring-map-image-service' # Your audit service name
@@ -67,9 +65,6 @@ generic-service:
       AUTH_CODE_CLIENT_SECRET: 'AUTH_CODE_CLIENT_SECRET'
     hmpps-electronic-monitoring-map-image-service-session-secret:
       SESSION_SECRET: 'SESSION_SECRET'
-    hmpps-electronic-monitoring-map-image-service-elasticache-redis:
-      REDIS_HOST: 'primary_endpoint_address'
-      REDIS_AUTH_TOKEN: 'auth_token'
     hmpps-electronic-monitoring-map-image-service-application-insights:
       APPLICATIONINSIGHTS_CONNECTION_STRING: "APPLICATIONINSIGHTS_CONNECTION_STRING"
     hmpps-electronic-monitoring-map-image-service-os-maps:
