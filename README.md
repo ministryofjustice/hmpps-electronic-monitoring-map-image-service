@@ -299,45 +299,17 @@ Or run tests with the UI:
 
 ## Ordnance Survey API Keys
 
-### Managing OS API keys on the OS Data Hub
+See full instructions on the [hmpps-electronic-monitoring-components](https://github.com/ministryofjustice/hmpps-electronic-monitoring-components/) repo.
 
-API keys are required for use of the Ordnance Survey API: OS_MAPS_API_KEY and OS_MAPS_API_SECRET. This includes running the service locally.
+EMAC's team space is: https://osdatahub.os.uk/data/team-spaces/227
 
-These are stored here: https://osdatahub.os.uk/data/team-spaces/227
-
-To access this, you'll need to sign up to the OS Data Hub:
-1. Browse to the OS Data Hub and click Sign up (or Sign up for free).
-1. On the page that appears, click Sign up now from under the Public Sector Plan (on the right).
-1. On the page that appears, input your @justice.gov.uk e-mail address and click Get verification code.
-1. Follow the prompts and steps that follow to complete your account’s creation.
-
-Please do include your job title in your profile information, but you don’t need to type in your telephone number.
-If prompted to choose your organisation, please select Ministry of Justice from the provided list.
-
-Then you will to request access to the linked team space from an Owner:
+Owners of the team space are:
 - matthew.smithhuang@justice.gov.uk
-- niamh.moggan@justice.gov.uk
-- dara.jenner@justice.gov.uk
-- timothy.culwick@justice.gov.uk
 - meera.alomrani@justice.gov.uk
 - mitchell.pearson@justice.gov.uk
 - patrick.odonnell@justice.gov.uk
 
-### Configuring the OS API keys
-
-The OS map key and secret were added manually via kubernetes on the command line.
-
-```bash
-read -s "KEY?OS key: "; echo
-```
-
-then
-
-```bash
-read -s "SECRET?OS secret: "; echo
-```
-
-then add them to the environment, such as for preprod (if this is what it’s called)
+API keys were created with the following command:
 
 ```bash
 kubectl create secret generic hmpps-electronic-monitoring-map-image-service-os-maps \
@@ -345,14 +317,6 @@ kubectl create secret generic hmpps-electronic-monitoring-map-image-service-os-m
 --from-literal=OS_MAPS_API_KEY="$KEY" \
 --from-literal=OS_MAPS_API_SECRET="$SECRET"
 ```
-
-and clear them out
-
-```bash
-unset KEY SECRET
-```
-
-See https://developer-portal.service.justice.gov.uk/docs/cloud-platform/deploying-an-app/add-secrets-to-deployment
 
 ## Change log
 
