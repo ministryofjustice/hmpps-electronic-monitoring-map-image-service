@@ -297,6 +297,27 @@ Or run tests with the UI:
 
 `npm run int-test-ui`
 
+## Ordnance Survey API Keys
+
+See full instructions on the [hmpps-electronic-monitoring-components](https://github.com/ministryofjustice/hmpps-electronic-monitoring-components/) repo.
+
+EMAC's team space is: https://osdatahub.os.uk/data/team-spaces/227
+
+Owners of the team space are:
+- matthew.smithhuang@justice.gov.uk
+- meera.alomrani@justice.gov.uk
+- mitchell.pearson@justice.gov.uk
+- patrick.odonnell@justice.gov.uk
+
+API keys were created with the following command:
+
+```bash
+kubectl create secret generic hmpps-electronic-monitoring-map-image-service-os-maps \
+-n hmpps-electronic-monitoring-map-image-service-<env> \
+--from-literal=OS_MAPS_API_KEY="$KEY" \
+--from-literal=OS_MAPS_API_SECRET="$SECRET"
+```
+
 ## Change log
 
 A changelog for the service is available [here](./CHANGELOG.md)
