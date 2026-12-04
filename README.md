@@ -299,6 +299,8 @@ Or run tests with the UI:
 
 ## Ordnance Survey API Keys
 
+### Managing OS API keys on the OS Data Hub
+
 API keys are required for use of the Ordnance Survey API: OS_MAPS_API_KEY and OS_MAPS_API_SECRET. This includes running the service locally.
 
 These are stored here: https://osdatahub.os.uk/data/team-spaces/227
@@ -320,6 +322,37 @@ Then you will to request access to the linked team space from an Owner:
 - meera.alomrani@justice.gov.uk
 - mitchell.pearson@justice.gov.uk
 - patrick.odonnell@justice.gov.uk
+
+### Configuring the OS API keys
+
+The OS map key and secret were added manually via kubernetes on the command line.
+
+```bash
+read -s "KEY?OS key: "; echo
+```
+
+then
+
+```bash
+read -s "SECRET?OS secret: "; echo
+```
+
+then add them to the environment, such as for preprod (if this is what it’s called)
+
+```bash
+kubectl create secret generic hmpps-electronic-monitoring-map-image-service-os-maps \
+-n hmpps-electronic-monitoring-map-image-service-<env> \
+--from-literal=OS_MAPS_API_KEY="$KEY" \
+--from-literal=OS_MAPS_API_SECRET="$SECRET"
+```
+
+and clear them out
+
+```bash
+unset KEY SECRET
+```
+
+See https://developer-portal.service.justice.gov.uk/docs/cloud-platform/deploying-an-app/add-secrets-to-deployment
 
 ## Change log
 
